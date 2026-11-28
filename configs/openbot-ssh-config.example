@@ -1,0 +1,9 @@
+# Place at /var/lib/openbot/.ssh/config on openbot-server (LXC)
+# Routes SSH to devserver1 through openbot-server's userspace Tailscale SOCKS5 proxy (:1055)
+
+Host devserver1 devserver1.<your-tailnet>.ts.net
+  HostName devserver1.<your-tailnet>.ts.net
+  User openbot
+  ProxyCommand nc -X 5 -x localhost:1055 %h %p
+  IdentityFile ~/.ssh/devserver1_ed25519
+  IdentitiesOnly yes

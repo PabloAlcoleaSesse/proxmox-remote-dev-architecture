@@ -1,0 +1,26 @@
+# Interactive Zsh configuration for devserver1
+# Keep bash as login shell so non-interactive SSH/agent commands behave predictably;
+# launch `zsh` for interactive human sessions.
+
+export PATH="$HOME/.npm-global/bin:$HOME/.local/bin:$HOME/go/bin:$HOME/.cargo/bin:/usr/local/go/bin:$PATH"
+[ -x /home/linuxbrew/.linuxbrew/bin/brew ] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
+
+autoload -Uz compinit && compinit
+
+command -v starship >/dev/null && eval "$(starship init zsh)"
+command -v zoxide   >/dev/null && eval "$(zoxide init zsh)"
+command -v atuin    >/dev/null && eval "$(atuin init zsh)"
+command -v fzf      >/dev/null && source <(fzf --zsh)
+
+alias ls='eza --icons=auto'
+alias cat='bat --paging=never'
+alias lg='lazygit'
+
+BREW_SHARE=/home/linuxbrew/.linuxbrew/share
+[ -f "$BREW_SHARE/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && source "$BREW_SHARE/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[ -f "$BREW_SHARE/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && source "$BREW_SHARE/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
